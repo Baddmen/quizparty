@@ -96,5 +96,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initPlayerEvents();
 
   window.addEventListener('hashchange', route);
-  route();
+  detectRelay().finally(route);   // pick the transport before any host/join screen opens
 });

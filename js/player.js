@@ -1,10 +1,10 @@
 'use strict';
 
-/* Player side: connects to the host peer over WebRTC and turns the phone
-   into a Kahoot-style controller. */
+/* Player side: connects to the host (via the relay or WebRTC, see net.js) and turns
+   the phone into a Kahoot-style controller. */
 
 const player = {
-  peer: null, conn: null, name: '', qIndex: 0, ticker: null, gameOver: false,
+  link: null, name: '', qIndex: 0, ticker: null, gameOver: false,
 };
 
 function playerShowJoinForm(pin) {
@@ -19,8 +19,7 @@ function playerShowJoinForm(pin) {
 
 function playerTeardown() {
   clearInterval(player.ticker);
-  if (player.peer) { player.peer.destroy(); player.peer = null; }
-  player.conn = null;
+  if (player.link) { player.link.close(); player.link = null; }
   player.gameOver = false;
   $('#view-play').querySelectorAll('.psub').forEach(s => s.classList.remove('active'));
 }
@@ -34,8 +33,6 @@ function playerJoin() {
   errEl.textContent = '';
   $('#p-join').disabled = true;
 
-  const peer = new Peer({ debug: 1 });
-  player.peer = peer;
   player.name = name;
 
   const fail = msg => {
@@ -45,20 +42,16 @@ function playerJoin() {
     errEl.textContent = msg;
   };
 
-  peer.on('open', () => {
-    const conn = peer.connect(PEER_PREFIX + pin, { reliable: true });
-    player.conn = conn;
-    conn.on('open', () => conn.send({ t: 'join', name }));
-    conn.on('data', d => playerOnMessage(d));
-    conn.on('close', () => {
-      if (!player.gameOver && player.peer) {
-        showSub('view-play', 'play-dropped');
-      }
-    });
-  });
-  peer.on('error', err => {
-    if (err.type === 'peer-unavailable') fail('Game not found — check the PIN.');
-    else fail('Connection failed (' + err.type + '). Are you online?');
+  player.link = openPlayerLink(pin, {
+    onOpen: () => player.link && player.link.send({ t: 'join', name }),
+    onData: d => playerOnMessage(d),
+    onFail: msg => fail(msg),
+    onDrop: msg => {
+      if (player.gameOver) return;
+      player.gameOver = true;
+      $('#pd-msg').textContent = msg;
+      showSub('view-play', 'play-dropped');
+    },
   });
 }
 
@@ -69,7 +62,9 @@ function playerOnMessage(d) {
       $('#p-join').disabled = false;
       $('#pw-name').textContent = d.name;
       showSub('view-play', 'play-wait');
-      if (d.inGame) $('#play-wait .muted').textContent = 'Game in progress — you join at the next question!';
+      $('#play-wait .muted').textContent = d.inGame
+        ? 'Game in progress — you join at the next question!'
+        : 'See your name on the big screen? Waiting for the host to start…';
       break;
 
     case 'q': {
@@ -130,8 +125,8 @@ function initPlayerEvents() {
 
   $('#pq-grid').addEventListener('click', e => {
     const btn = e.target.closest('button[data-c]');
-    if (!btn || !player.conn || !player.conn.open) return;
-    player.conn.send({ t: 'a', i: player.qIndex, c: +btn.dataset.c });
+    if (!btn || !player.link || !player.link.ready) return;
+    player.link.send({ t: 'a', i: player.qIndex, c: +btn.dataset.c });
     showSub('view-play', 'play-answered');
   });
 }
