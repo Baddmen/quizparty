@@ -157,11 +157,13 @@ class HostGame {
     qr.addData(joinUrl(this.pin));
     qr.make();
     $('#h-qr').innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2 });
+    if (!this.field) this.field = new FruitField($('#h-players'));
+    this.field.clear();
     this.renderPlayerChips();
 
     $('#h-start').onclick = () => this.startQuestion(0);
     $('#h-players').onclick = e => {
-      const chip = e.target.closest('.chip');
+      const chip = e.target.closest('[data-id]');
       if (!chip) return;
       const p = this.players.get(chip.dataset.id);
       if (p && confirm(`${p.name} از بازی حذف شود؟`)) {
@@ -175,9 +177,7 @@ class HostGame {
   }
 
   renderPlayerChips() {
-    const chips = [...this.players.entries()]
-      .map(([id, p]) => `<span class="chip" data-id="${id}" dir="auto">${esc(p.name)}</span>`).join('');
-    $('#h-players').innerHTML = chips;
+    if (this.field) this.field.sync([...this.players.entries()].map(([id, p]) => ({ id, name: p.name })));
     $('#h-count').textContent = faNum(this.players.size);
     $('#h-start').disabled = this.players.size === 0;
   }
@@ -185,6 +185,7 @@ class HostGame {
   /* ---------- question flow ---------- */
 
   startQuestion(i) {
+    if (this.field) this.field.stop();
     this.qIndex = i;
     this.phase = 'question';
     const q = this.question();
@@ -333,6 +334,7 @@ class HostGame {
 
   destroy() {
     this.destroyed = true;
+    if (this.field) { this.field.stop(); this.field.clear(); }
     clearInterval(this.ticker);
     if (this.peer) this.peer.destroy();
   }
