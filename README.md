@@ -54,6 +54,10 @@ If you don't want to rely on the free PeerJS cloud broker, run your own [PeerSer
 - WebRTC needs a working internet connection for connection setup; very restrictive corporate/school firewalls that block WebRTC entirely will block the game too.
 - Tested comfortably with room-sized groups (tens of players). It is not built for 1,000-player arenas.
 
+## Yalda edition
+
+The UI is in Persian (RTL, Vazirmatn font) with a Yalda night theme. A ready-made 10-question Yalda quiz is in [`quizzes/yalda.json`](quizzes/yalda.json) — import it from *کوییزهای من → وارد کردن فایل*. It is also the sample quiz a new browser starts with.
+
 ## Quiz JSON format
 
 ```json

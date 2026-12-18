@@ -117,7 +117,7 @@ class RelayHostPeer extends Emitter {
   _retry() {
     if (this.destroyed || this.taken) return;
     this.ws = null;
-    if (this.everOpened) setNetBanner('Connection lost — reconnecting…');
+    if (this.everOpened) setNetBanner('اتصال قطع شد؛ در حال وصل شدن دوباره…');
     const delay = Math.min(5000, 500 * 2 ** Math.min(this.tries++, 4));
     clearTimeout(this.retryTimer);
     this.retryTimer = setTimeout(() => this._connect(), delay);
@@ -214,7 +214,7 @@ function relayPlayerLink(pin, h) {
   let ws = null, dog = null, joined = false, closed = false, tries = 0, retryTimer = null;
 
   const timer = setTimeout(() => {
-    if (!joined && !closed) { link.close(); h.onFail('Could not reach the game server. Check your internet connection and try again.'); }
+    if (!joined && !closed) { link.close(); h.onFail('اتصال به سرور بازی برقرار نشد. اینترنت را بررسی کن و دوباره امتحان کن.'); }
   }, JOIN_TIMEOUT_MS);
 
   const giveUp = msg => {
@@ -242,9 +242,9 @@ function relayPlayerLink(pin, h) {
         h.onOpen();
       } else if (m.sys === 'nohost') {
         ended = true;
-        giveUp(joined ? 'The host has left the game.' : 'Game not found — check the PIN.');
+        giveUp(joined ? 'مجری بازی را ترک کرد.' : 'بازی‌ای با این کد پیدا نشد؛ کد را دوباره نگاه کن.');
       } else if (m.sys === 'hostaway') {
-        setNetBanner('The host lost connection — waiting for them to come back…');
+        setNetBanner('اتصال مجری قطع شده؛ منتظر برگشتنش هستیم…');
       } else if (m.sys === 'hostback') {
         setNetBanner('');
         h.onOpen();      // re-introduce ourselves so the host can resync us
@@ -255,7 +255,7 @@ function relayPlayerLink(pin, h) {
     sock.onclose = ev => {
       myDog.stop();
       if (sock !== ws || closed || ended) return;
-      if (ev.code === 4003) { giveUp('The host removed you from the game.'); return; }
+      if (ev.code === 4003) { giveUp('مجری تو را از بازی حذف کرد.'); return; }
       if (ev.code === 4000) return;          // replaced by a newer connection of ours
       if (!joined) return;                    // still within the join timeout; it will report
       retry();
@@ -265,8 +265,8 @@ function relayPlayerLink(pin, h) {
   const retry = () => {
     if (closed) return;
     ws = null;
-    if (tries >= 40) { giveUp('Lost connection to the game.'); return; }
-    setNetBanner('Connection lost — reconnecting…');
+    if (tries >= 40) { giveUp('اتصال به بازی قطع شد.'); return; }
+    setNetBanner('اتصال قطع شد؛ در حال وصل شدن دوباره…');
     const delay = Math.min(4000, 400 * 2 ** Math.min(tries++, 4));
     clearTimeout(retryTimer);
     retryTimer = setTimeout(connect, delay);
@@ -306,7 +306,7 @@ function peerPlayerLink(pin, h) {
   const timer = setTimeout(() => {
     if (!opened && !closed) {
       link.close();
-      h.onFail('Could not connect to the host. Peer-to-peer connections are often blocked on mobile data or hotspots — try joining from the same Wi-Fi as the host.');
+      h.onFail('اتصال به مجری برقرار نشد. روی اینترنت موبایل یا هات‌اسپات، اتصال مستقیم اغلب کار نمی‌کند؛ با همان وای‌فای مجری امتحان کن.');
     }
   }, JOIN_TIMEOUT_MS);
 
@@ -314,14 +314,14 @@ function peerPlayerLink(pin, h) {
     conn = peer.connect(PEER_PREFIX + pin, { reliable: true });
     conn.on('open', () => { opened = true; clearTimeout(timer); h.onOpen(); });
     conn.on('data', d => h.onData(d));
-    conn.on('close', () => { if (!closed) { link.close(); h.onDrop('Lost connection to the host.'); } });
+    conn.on('close', () => { if (!closed) { link.close(); h.onDrop('اتصال به مجری قطع شد.'); } });
   });
   peer.on('error', err => {
     if (closed) return;
     link.close();
-    if (opened) h.onDrop('Lost connection to the host.');
-    else if (err.type === 'peer-unavailable') h.onFail('Game not found — check the PIN.');
-    else h.onFail('Connection failed (' + err.type + '). Are you online?');
+    if (opened) h.onDrop('اتصال به مجری قطع شد.');
+    else if (err.type === 'peer-unavailable') h.onFail('بازی‌ای با این کد پیدا نشد؛ کد را دوباره نگاه کن.');
+    else h.onFail('اتصال برقرار نشد (' + err.type + '). به اینترنت وصلی؟');
   });
 
   const link = {

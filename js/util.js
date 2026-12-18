@@ -25,9 +25,21 @@ function showSub(root, id) {
   window.scrollTo(0, 0);
 }
 
-function ordinal(n) {
-  const s = ['th', 'st', 'nd', 'rd'], v = n % 100;
-  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+/* Persian digits for display: faNum(120) -> "۱۲۰" */
+function faNum(n) {
+  return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+}
+
+/* Persian/Arabic digits typed on a phone keyboard -> ASCII digits */
+function asciiDigits(s) {
+  return String(s)
+    .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+}
+
+/* "اول", "دوم", "سوم", otherwise "۴ام" */
+function faRank(n) {
+  return ['اول', 'دوم', 'سوم'][n - 1] || faNum(n) + 'ام';
 }
 
 function joinUrl(pin) {

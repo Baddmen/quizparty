@@ -1,0 +1,235 @@
+{
+  "title": "کوییز شب یلدا",
+  "questions": [
+    {
+      "text": "اسم دیگر شب یلدا چیست؟",
+      "answers": [
+        {
+          "text": "شب سده",
+          "correct": false
+        },
+        {
+          "text": "شب چله",
+          "correct": true
+        },
+        {
+          "text": "چهارشنبه‌سوری",
+          "correct": false
+        },
+        {
+          "text": "جشن مهرگان",
+          "correct": false
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "در تقویم ایرانی، شب یلدا بین کدام دو ماه است؟",
+      "answers": [
+        {
+          "text": "آذر و دی",
+          "correct": true
+        },
+        {
+          "text": "آبان و آذر",
+          "correct": false
+        },
+        {
+          "text": "دی و بهمن",
+          "correct": false
+        },
+        {
+          "text": "اسفند و فروردین",
+          "correct": false
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "ادامه بده: «صد دانه یاقوت، ...»",
+      "answers": [
+        {
+          "text": "ردیف به ردیف",
+          "correct": false
+        },
+        {
+          "text": "دسته به دسته",
+          "correct": true
+        },
+        {
+          "text": "دانه به دانه",
+          "correct": false
+        },
+        {
+          "text": "شاخه به شاخه",
+          "correct": false
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "وقتی می‌گوییم «زیر بغلش هندوانه گذاشت»، یعنی چه؟",
+      "answers": [
+        {
+          "text": "بیش از حد از او تعریف کرد",
+          "correct": true
+        },
+        {
+          "text": "مسئولیتش را کمتر کرد",
+          "correct": false
+        },
+        {
+          "text": "اشتباهش را پنهان کرد",
+          "correct": false
+        },
+        {
+          "text": "او را به مهمانی دعوت کرد",
+          "correct": false
+        }
+      ],
+      "time": 30,
+      "points": "standard"
+    },
+    {
+      "text": "واژهٔ «یلدا» در ریشهٔ خود چه معنایی دارد؟",
+      "answers": [
+        {
+          "text": "تاریکی",
+          "correct": false
+        },
+        {
+          "text": "دورهمی",
+          "correct": false
+        },
+        {
+          "text": "زایش و تولد",
+          "correct": true
+        },
+        {
+          "text": "آغاز زمستان",
+          "correct": false
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "در واسا حوالی یلدا، خورشید چه می‌کند؟",
+      "answers": [
+        {
+          "text": "چند هفته طلوع نمی‌کند",
+          "correct": false
+        },
+        {
+          "text": "دقیقاً ۱۲ ساعت بالای افق می‌ماند",
+          "correct": false
+        },
+        {
+          "text": "تمام شب بالای افق می‌ماند",
+          "correct": false
+        },
+        {
+          "text": "طلوع می‌کند؛ مدت کمی بالای افق می‌ماند",
+          "correct": true
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "یلدا در پروندهٔ یونسکو به نام ایران و کدام کشور ثبت شده است؟",
+      "answers": [
+        {
+          "text": "تاجیکستان",
+          "correct": false
+        },
+        {
+          "text": "ارمنستان",
+          "correct": false
+        },
+        {
+          "text": "افغانستان",
+          "correct": true
+        },
+        {
+          "text": "ترکیه",
+          "correct": false
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "چلهٔ کوچک زمستان چند روز طول می‌کشد؟",
+      "answers": [
+        {
+          "text": "۱۰ روز",
+          "correct": false
+        },
+        {
+          "text": "۳۰ روز",
+          "correct": false
+        },
+        {
+          "text": "۲۰ روز",
+          "correct": true
+        },
+        {
+          "text": "۴۰ روز",
+          "correct": false
+        }
+      ],
+      "time": 30,
+      "points": "standard"
+    },
+    {
+      "text": "کدام جشن فنلاندی در حوالی بلندترین روزهای سال برگزار می‌شود؟",
+      "answers": [
+        {
+          "text": "Vappu",
+          "correct": false
+        },
+        {
+          "text": "Pääsiäinen",
+          "correct": false
+        },
+        {
+          "text": "Joulu",
+          "correct": false
+        },
+        {
+          "text": "Juhannus",
+          "correct": true
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "واژهٔ «یلدا» از کدام زبان وارد فارسی شده است؟",
+      "answers": [
+        {
+          "text": "پهلوی",
+          "correct": false
+        },
+        {
+          "text": "عربی",
+          "correct": false
+        },
+        {
+          "text": "سریانی",
+          "correct": true
+        },
+        {
+          "text": "یونانی",
+          "correct": false
+        }
+      ],
+      "time": 30,
+      "points": "double"
+    }
+  ]
+}
