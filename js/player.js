@@ -10,7 +10,7 @@ const player = {
 function playerShowJoinForm(pin) {
   playerTeardown();
   showSub('view-play', 'play-join');
-  $('#p-pin').value = (pin || '').replace(/\D/g, '').slice(0, 6);
+  $('#p-pin').value = asciiDigits(pin || '').replace(/\D/g, '').slice(0, 6);
   $('#p-name').value = $('#p-name').value || '';
   $('#p-join-err').textContent = '';
   setCleanup(playerTeardown);
@@ -25,11 +25,11 @@ function playerTeardown() {
 }
 
 function playerJoin() {
-  const pin = $('#p-pin').value.replace(/\D/g, '');
+  const pin = asciiDigits($('#p-pin').value).replace(/\D/g, '');
   const name = $('#p-name').value.trim();
   const errEl = $('#p-join-err');
-  if (pin.length !== 6) { errEl.textContent = 'The game PIN is 6 digits.'; return; }
-  if (!name) { errEl.textContent = 'Pick a nickname!'; return; }
+  if (pin.length !== 6) { errEl.textContent = 'کد بازی ۶ رقم است.'; return; }
+  if (!name) { errEl.textContent = 'یک اسم برای خودت بنویس!'; return; }
   errEl.textContent = '';
   $('#p-join').disabled = true;
 
@@ -63,13 +63,13 @@ function playerOnMessage(d) {
       $('#pw-name').textContent = d.name;
       showSub('view-play', 'play-wait');
       $('#play-wait .muted').textContent = d.inGame
-        ? 'Game in progress — you join at the next question!'
-        : 'See your name on the big screen? Waiting for the host to start…';
+        ? 'بازی در جریان است؛ از سؤال بعدی وارد می‌شوی!'
+        : 'اسمت را روی صفحهٔ بزرگ می‌بینی؟ منتظر شروع بازی باش…';
       break;
 
     case 'q': {
       player.qIndex = d.i;
-      $('#pq-progress').textContent = `${d.i + 1} / ${d.n}`;
+      $('#pq-progress').textContent = `${faNum(d.i + 1)} / ${faNum(d.n)}`;
       $('#pq-text').textContent = d.text;
       $('#pq-grid').innerHTML = d.answers.map((a, k) => `
         <button class="answer-tile c${k}" data-c="${k}">
@@ -79,7 +79,7 @@ function playerOnMessage(d) {
       clearInterval(player.ticker);
       const tick = () => {
         const left = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
-        $('#pq-timer').textContent = left;
+        $('#pq-timer').textContent = faNum(left);
         if (left <= 0) clearInterval(player.ticker);
       };
       tick();
@@ -93,10 +93,10 @@ function playerOnMessage(d) {
       const box = $('#play-result');
       box.classList.remove('good', 'bad');
       box.classList.add(d.gotIt ? 'good' : 'bad');
-      $('#pr-verdict').textContent = d.gotIt ? 'Correct! ✔' : (d.answered ? 'Wrong ✘' : 'Too slow ⌛');
-      $('#pr-points').textContent = '+' + d.points;
-      $('#pr-streak').textContent = d.streak >= 2 ? `🔥 Answer streak: ${d.streak}` : '';
-      $('#pr-rank').textContent = `You're in ${ordinal(d.rank)} place of ${d.total}`;
+      $('#pr-verdict').textContent = d.gotIt ? 'درست بود! ✔' : (d.answered ? 'اشتباه بود ✘' : 'دیر شد ⌛');
+      $('#pr-points').textContent = faNum(d.points) + '+';
+      $('#pr-streak').textContent = d.streak >= 2 ? `🔥 ${faNum(d.streak)} پاسخ درست پشت سر هم` : '';
+      $('#pr-rank').textContent = `رتبهٔ ${faNum(d.rank)} از ${faNum(d.total)} نفر`;
       showSub('view-play', 'play-result');
       break;
     }
@@ -105,15 +105,15 @@ function playerOnMessage(d) {
       player.gameOver = true;
       const medal = d.rank === 1 ? '🥇' : d.rank === 2 ? '🥈' : d.rank === 3 ? '🥉' : '🎉';
       $('#pe-medal').textContent = medal;
-      $('#pe-rank').textContent = `${ordinal(d.rank)} place, ${player.name}!`;
-      $('#pe-score').textContent = `Final score: ${d.score} points`;
+      $('#pe-rank').textContent = `${player.name}، نفر ${faRank(d.rank)} شدی!`;
+      $('#pe-score').textContent = `امتیاز نهایی: ${faNum(d.score)}`;
       showSub('view-play', 'play-end');
       break;
     }
 
     case 'kick':
       player.gameOver = true;
-      $('#pd-msg').textContent = d.reason || 'You were removed from the game.';
+      $('#pd-msg').textContent = d.reason || 'از بازی حذف شدی.';
       showSub('view-play', 'play-dropped');
       break;
   }

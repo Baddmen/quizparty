@@ -3,24 +3,245 @@
 const LS_KEY = 'quizparty.quizzes.v1';
 
 function sampleQuiz() {
-  const q = (text, answers, correct, time = 20) => ({
-    text,
-    answers: answers.map((a, i) => ({ text: a, correct: correct.includes(i) })),
-    time,
-    points: 'standard',
-  });
-  return {
-    id: uid(),
-    title: 'Demo: General Knowledge',
-    questions: [
-      q('What is the largest planet in our solar system?', ['Jupiter', 'Saturn', 'Earth', 'Neptune'], [0]),
-      q('Which of these are primary colors of light?', ['Red', 'Green', 'Yellow', 'Blue'], [0, 1, 3]),
-      q('The Great Wall is located in…', ['Japan', 'China'], [1], 10),
-      q('How many continents are there?', ['5', '6', '7', '8'], [2], 10),
-      q('Which language runs natively in web browsers?', ['Python', 'JavaScript', 'C++', 'Java'], [1]),
-    ],
-  };
+  /* same as quizzes/yalda.json */
+  return { id: uid(), ...JSON.parse(JSON.stringify(YALDA_QUIZ)) };
 }
+
+const YALDA_QUIZ = {
+  "title": "کوییز شب یلدا",
+  "questions": [
+    {
+      "text": "اسم دیگر شب یلدا چیست؟",
+      "answers": [
+        {
+          "text": "شب سده",
+          "correct": false
+        },
+        {
+          "text": "شب چله",
+          "correct": true
+        },
+        {
+          "text": "چهارشنبه‌سوری",
+          "correct": false
+        },
+        {
+          "text": "جشن مهرگان",
+          "correct": false
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "در تقویم ایرانی، شب یلدا بین کدام دو ماه است؟",
+      "answers": [
+        {
+          "text": "آذر و دی",
+          "correct": true
+        },
+        {
+          "text": "آبان و آذر",
+          "correct": false
+        },
+        {
+          "text": "دی و بهمن",
+          "correct": false
+        },
+        {
+          "text": "اسفند و فروردین",
+          "correct": false
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "ادامه بده: «صد دانه یاقوت، ...»",
+      "answers": [
+        {
+          "text": "ردیف به ردیف",
+          "correct": false
+        },
+        {
+          "text": "دسته به دسته",
+          "correct": true
+        },
+        {
+          "text": "دانه به دانه",
+          "correct": false
+        },
+        {
+          "text": "شاخه به شاخه",
+          "correct": false
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "وقتی می‌گوییم «زیر بغلش هندوانه گذاشت»، یعنی چه؟",
+      "answers": [
+        {
+          "text": "بیش از حد از او تعریف کرد",
+          "correct": true
+        },
+        {
+          "text": "مسئولیتش را کمتر کرد",
+          "correct": false
+        },
+        {
+          "text": "اشتباهش را پنهان کرد",
+          "correct": false
+        },
+        {
+          "text": "او را به مهمانی دعوت کرد",
+          "correct": false
+        }
+      ],
+      "time": 30,
+      "points": "standard"
+    },
+    {
+      "text": "واژهٔ «یلدا» در ریشهٔ خود چه معنایی دارد؟",
+      "answers": [
+        {
+          "text": "تاریکی",
+          "correct": false
+        },
+        {
+          "text": "دورهمی",
+          "correct": false
+        },
+        {
+          "text": "زایش و تولد",
+          "correct": true
+        },
+        {
+          "text": "آغاز زمستان",
+          "correct": false
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "در واسا حوالی یلدا، خورشید چه می‌کند؟",
+      "answers": [
+        {
+          "text": "چند هفته طلوع نمی‌کند",
+          "correct": false
+        },
+        {
+          "text": "دقیقاً ۱۲ ساعت بالای افق می‌ماند",
+          "correct": false
+        },
+        {
+          "text": "تمام شب بالای افق می‌ماند",
+          "correct": false
+        },
+        {
+          "text": "طلوع می‌کند؛ مدت کمی بالای افق می‌ماند",
+          "correct": true
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "یلدا در پروندهٔ یونسکو به نام ایران و کدام کشور ثبت شده است؟",
+      "answers": [
+        {
+          "text": "تاجیکستان",
+          "correct": false
+        },
+        {
+          "text": "ارمنستان",
+          "correct": false
+        },
+        {
+          "text": "افغانستان",
+          "correct": true
+        },
+        {
+          "text": "ترکیه",
+          "correct": false
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "چلهٔ کوچک زمستان چند روز طول می‌کشد؟",
+      "answers": [
+        {
+          "text": "۱۰ روز",
+          "correct": false
+        },
+        {
+          "text": "۳۰ روز",
+          "correct": false
+        },
+        {
+          "text": "۲۰ روز",
+          "correct": true
+        },
+        {
+          "text": "۴۰ روز",
+          "correct": false
+        }
+      ],
+      "time": 30,
+      "points": "standard"
+    },
+    {
+      "text": "کدام جشن فنلاندی در حوالی بلندترین روزهای سال برگزار می‌شود؟",
+      "answers": [
+        {
+          "text": "Vappu",
+          "correct": false
+        },
+        {
+          "text": "Pääsiäinen",
+          "correct": false
+        },
+        {
+          "text": "Joulu",
+          "correct": false
+        },
+        {
+          "text": "Juhannus",
+          "correct": true
+        }
+      ],
+      "time": 20,
+      "points": "standard"
+    },
+    {
+      "text": "واژهٔ «یلدا» از کدام زبان وارد فارسی شده است؟",
+      "answers": [
+        {
+          "text": "پهلوی",
+          "correct": false
+        },
+        {
+          "text": "عربی",
+          "correct": false
+        },
+        {
+          "text": "سریانی",
+          "correct": true
+        },
+        {
+          "text": "یونانی",
+          "correct": false
+        }
+      ],
+      "time": 30,
+      "points": "double"
+    }
+  ]
+};
 
 function getQuizzes() {
   try {
@@ -70,14 +291,14 @@ function newQuiz() {
 /* Returns a list of human-readable problems; empty list = ready to host. */
 function validateQuiz(quiz) {
   const problems = [];
-  if (!quiz.title.trim()) problems.push('• The quiz needs a title.');
-  if (!quiz.questions.length) problems.push('• Add at least one question.');
+  if (!quiz.title.trim()) problems.push('• کوییز عنوان ندارد.');
+  if (!quiz.questions.length) problems.push('• دست‌کم یک سؤال اضافه کنید.');
   quiz.questions.forEach((q, i) => {
     const n = i + 1;
-    if (!q.text.trim()) problems.push(`• Question ${n} has no text.`);
+    if (!q.text.trim()) problems.push(`• سؤال ${faNum(n)} متن ندارد.`);
     const filled = q.answers.filter(a => a.text.trim());
-    if (filled.length < 2) problems.push(`• Question ${n} needs at least 2 answers.`);
-    if (!q.answers.some(a => a.correct && a.text.trim())) problems.push(`• Question ${n} has no correct answer marked.`);
+    if (filled.length < 2) problems.push(`• سؤال ${faNum(n)} دست‌کم ۲ گزینه لازم دارد.`);
+    if (!q.answers.some(a => a.correct && a.text.trim())) problems.push(`• برای سؤال ${faNum(n)} گزینهٔ درست مشخص نشده است.`);
   });
   return problems;
 }
@@ -96,7 +317,7 @@ function normalizeQuiz(quiz) {
 function importQuizJson(text) {
   const data = JSON.parse(text);
   if (!data || typeof data.title !== 'string' || !Array.isArray(data.questions)) {
-    throw new Error('Not a QuizParty quiz file');
+    throw new Error('این فایل، فایل کوییز نیست');
   }
   const quiz = {
     id: uid(),
@@ -111,7 +332,7 @@ function importQuizJson(text) {
       points: ['standard', 'double', 'none'].includes(q.points) ? q.points : 'standard',
     })),
   };
-  if (!quiz.questions.length) throw new Error('Quiz has no questions');
+  if (!quiz.questions.length) throw new Error('این کوییز هیچ سؤالی ندارد');
   return quiz;
 }
 
@@ -121,7 +342,7 @@ function exportQuiz(quiz) {
   const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = (quiz.title.trim() || 'quiz').replace(/[^\w\- ]+/g, '').replace(/ +/g, '-').toLowerCase() + '.quizparty.json';
+  a.download = (quiz.title.trim() || 'quiz').replace(/[^\p{L}\p{N}\- ]+/gu, '').replace(/ +/g, '-').toLowerCase() + '.quizparty.json';
   a.click();
   URL.revokeObjectURL(a.href);
 }

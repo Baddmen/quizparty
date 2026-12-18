@@ -25,19 +25,19 @@ function renderLibrary() {
   const list = $('#lib-list');
   const quizzes = getQuizzes();
   if (!quizzes.length) {
-    list.innerHTML = '<p class="empty-note">No quizzes yet — create one!</p>';
+    list.innerHTML = '<p class="empty-note">هنوز کوییزی ندارید. یکی بسازید یا فایل وارد کنید!</p>';
     return;
   }
   list.innerHTML = quizzes.map(q => `
     <div class="quiz-item" data-id="${q.id}">
       <div class="qi-info">
-        <b>${esc(q.title.trim() || 'Untitled quiz')}</b>
-        <small>${q.questions.length} question${q.questions.length === 1 ? '' : 's'}</small>
+        <b>${esc(q.title.trim() || 'کوییز بی‌عنوان')}</b>
+        <small>${faNum(q.questions.length)} سؤال</small>
       </div>
-      <button class="btn primary" data-act="host">Host ▶</button>
-      <button class="btn" data-act="edit">Edit</button>
-      <button class="btn" data-act="export">Export</button>
-      <button class="btn danger" data-act="del">Delete</button>
+      <button class="btn primary" data-act="host">اجرا ◀</button>
+      <button class="btn" data-act="edit">ویرایش</button>
+      <button class="btn" data-act="export">خروجی</button>
+      <button class="btn danger" data-act="del">حذف</button>
     </div>`).join('');
 }
 
@@ -49,7 +49,7 @@ function renderJoin(pin) {
 document.addEventListener('DOMContentLoaded', () => {
   /* Home */
   const goJoin = () => {
-    const pin = $('#home-pin').value.replace(/\D/g, '');
+    const pin = asciiDigits($('#home-pin').value).replace(/\D/g, '');
     location.hash = 'join' + (pin ? '/' + pin : '');
   };
   $('#home-join').addEventListener('click', goJoin);
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
       upsertQuiz(quiz);
       renderLibrary();
     } catch (err) {
-      alert('Could not import: ' + err.message);
+      alert('وارد کردن فایل ممکن نشد: ' + err.message);
     }
   });
   $('#lib-list').addEventListener('click', e => {
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (act === 'export') exportQuiz(getQuiz(id));
     else if (act === 'del') {
       const quiz = getQuiz(id);
-      if (confirm(`Delete "${quiz.title.trim() || 'Untitled quiz'}"?`)) {
+      if (confirm(`«${quiz.title.trim() || 'کوییز بی‌عنوان'}» حذف شود؟`)) {
         deleteQuiz(id);
         renderLibrary();
       }

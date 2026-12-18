@@ -11,7 +11,7 @@ function startHost(quizId) {
   if (!stored) { location.hash = 'library'; return; }
   const problems = validateQuiz(stored);
   if (problems.length) {
-    alert('Fix this before hosting:\n\n' + problems.join('\n'));
+    alert('پیش از اجرا این موارد را درست کنید:\n\n' + problems.join('\n'));
     location.hash = 'editor/' + stored.id;
     return;
   }
@@ -51,7 +51,7 @@ class HostGame {
       } else if (err.type === 'peer-unavailable') {
         /* a player vanished mid-handshake; harmless */
       } else {
-        this.fatal(`Could not reach the signaling service (${err.type}). Check your internet connection and try again.`);
+        this.fatal(`اتصال به سرور بازی برقرار نشد (${err.type}). اینترنت را بررسی کنید و دوباره امتحان کنید.`);
       }
     });
     peer.on('disconnected', () => {
@@ -96,7 +96,7 @@ class HostGame {
       return;
     }
     let name = String(d.name || '').trim().slice(0, 20);
-    if (!name) { conn.send({ t: 'kick', reason: 'Please pick a nickname.' }); return; }
+    if (!name) { conn.send({ t: 'kick', reason: 'لطفاً یک اسم انتخاب کن.' }); return; }
     const taken = new Set([...this.players.values()].map(p => p.name.toLowerCase()));
     let final = name, n = 2;
     while (taken.has(final.toLowerCase())) final = `${name.slice(0, 17)} ${n++}`;
@@ -127,7 +127,7 @@ class HostGame {
     if (!Number.isInteger(choice) || choice < 0 || choice >= this.question().answers.length) return;
     p.choice = choice;
     p.answerMs = Date.now() - this.qStartedAt;
-    $('#hq-answered').textContent = this.answeredCount();
+    $('#hq-answered').textContent = faNum(this.answeredCount());
     this.checkAllAnswered();
   }
 
@@ -156,7 +156,7 @@ class HostGame {
     const qr = qrcode(0, 'M');
     qr.addData(joinUrl(this.pin));
     qr.make();
-    $('#h-qr').innerHTML = qr.createSvgTag({ cellSize: 3, margin: 2 });
+    $('#h-qr').innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2 });
     this.renderPlayerChips();
 
     $('#h-start').onclick = () => this.startQuestion(0);
@@ -164,8 +164,8 @@ class HostGame {
       const chip = e.target.closest('.chip');
       if (!chip) return;
       const p = this.players.get(chip.dataset.id);
-      if (p && confirm(`Remove ${p.name}?`)) {
-        p.conn.send({ t: 'kick', reason: 'The host removed you from the game.' });
+      if (p && confirm(`${p.name} از بازی حذف شود؟`)) {
+        p.conn.send({ t: 'kick', reason: 'مجری تو را از بازی حذف کرد.' });
         setTimeout(() => p.conn.close(), 200);
         this.players.delete(chip.dataset.id);
         setTimeout(() => this.departed.delete(chip.dataset.id), 300);
@@ -176,9 +176,9 @@ class HostGame {
 
   renderPlayerChips() {
     const chips = [...this.players.entries()]
-      .map(([id, p]) => `<span class="chip" data-id="${id}">${esc(p.name)}</span>`).join('');
+      .map(([id, p]) => `<span class="chip" data-id="${id}" dir="auto">${esc(p.name)}</span>`).join('');
     $('#h-players').innerHTML = chips;
-    $('#h-count').textContent = this.players.size;
+    $('#h-count').textContent = faNum(this.players.size);
     $('#h-start').disabled = this.players.size === 0;
   }
 
@@ -203,9 +203,9 @@ class HostGame {
     });
 
     showSub('view-host', 'host-question');
-    $('#hq-progress').textContent = `Question ${i + 1} of ${this.quiz.questions.length}`;
+    $('#hq-progress').textContent = `سؤال ${faNum(i + 1)} از ${faNum(this.quiz.questions.length)}`;
     $('#hq-text').textContent = q.text;
-    $('#hq-answered').textContent = '0';
+    $('#hq-answered').textContent = faNum(0);
     $('#hq-grid').innerHTML = q.answers.map((a, k) => `
       <div class="answer-tile c${k}" dir="auto"><span class="shape">${SHAPES[k]}</span>${esc(a.text)}</div>`).join('');
     $('#hq-skip').onclick = () => this.endQuestion();
@@ -214,7 +214,7 @@ class HostGame {
     const endAt = this.qStartedAt + q.time * 1000;
     const tick = () => {
       const left = Math.max(0, endAt - Date.now());
-      timerEl.textContent = Math.ceil(left / 1000);
+      timerEl.textContent = faNum(Math.ceil(left / 1000));
       timerEl.classList.toggle('low', left < 5100);
       if (left <= 0) this.endQuestion();
     };
@@ -269,7 +269,7 @@ class HostGame {
     $('#hr-text').textContent = q.text;
     $('#hr-histo').innerHTML = counts.map((c, k) => `
       <div class="bar-wrap">
-        <span class="bar-count">${c}</span>
+        <span class="bar-count">${faNum(c)}</span>
         <div class="bar c${k}" style="height:${Math.round(120 * c / max) + 6}px"></div>
         <span class="bar-shape">${SHAPES[k]}${correctSet.has(k) ? ' ✓' : ''}</span>
       </div>`).join('');
@@ -281,7 +281,7 @@ class HostGame {
     showSub('view-host', 'host-reveal');
 
     const last = this.qIndex === this.quiz.questions.length - 1;
-    $('#hr-next').textContent = last ? 'Podium 🏆' : 'تابلوی امتیازها';
+    $('#hr-next').textContent = last ? 'سکوی برندگان 🏆' : 'تابلوی امتیازها';
     $('#hr-next').onclick = () => last ? this.showPodium() : this.showScoreboard();
   }
 
@@ -294,8 +294,8 @@ class HostGame {
     const ranked = this.ranking().slice(0, 5);
     $('#hb-rows').innerHTML = ranked.map((p, i) => `
       <div class="board-row ${i === 0 ? 'gold' : ''}">
-        <span class="rank">${i + 1}</span><span class="name">${esc(p.name)}</span>
-        <span class="pts">${p.score}</span>
+        <span class="rank">${faNum(i + 1)}</span><span class="name" dir="auto">${esc(p.name)}</span>
+        <span class="pts">${faNum(p.score)}</span>
       </div>`).join('');
     showSub('view-host', 'host-board');
     $('#hb-next').onclick = () => this.startQuestion(this.qIndex + 1);
@@ -311,16 +311,16 @@ class HostGame {
     }
     const step = (p, cls, place) => p ? `
       <div class="step ${cls}">
-        <span class="p-name">${esc(p.name)}</span>
-        <span class="p-pts">${p.score}</span>
-        <div class="block">${place}</div>
+        <span class="p-name" dir="auto">${esc(p.name)}</span>
+        <span class="p-pts">${faNum(p.score)}</span>
+        <div class="block">${faNum(place)}</div>
       </div>` : '';
     $('#hp-podium').innerHTML =
       step(ranked[1], 's2', '2') + step(ranked[0], 's1', '1') + step(ranked[2], 's3', '3');
     $('#hp-rest').innerHTML = ranked.slice(3).map((p, i) => `
       <div class="board-row">
-        <span class="rank">${i + 4}</span><span class="name">${esc(p.name)}</span>
-        <span class="pts">${p.score}</span>
+        <span class="rank">${faNum(i + 4)}</span><span class="name" dir="auto">${esc(p.name)}</span>
+        <span class="pts">${faNum(p.score)}</span>
       </div>`).join('');
     showSub('view-host', 'host-podium');
     $('#hp-again').onclick = () => {
