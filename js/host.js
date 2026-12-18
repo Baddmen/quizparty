@@ -1,7 +1,8 @@
 'use strict';
 
-/* The host's browser IS the game server. It opens a PeerJS peer whose id encodes
-   the 6-digit game PIN; players connect directly over WebRTC data channels. */
+/* The host's browser IS the game server. Players reach it either through the
+   Cloudflare relay (WebSocket, see worker/index.js) or directly over WebRTC (PeerJS)
+   when the site is served from a plain static host. net.js hides the difference. */
 
 let hostGame = null;
 
@@ -24,6 +25,7 @@ class HostGame {
   constructor(quiz) {
     this.quiz = quiz;
     this.players = new Map();   // conn.connectionId -> {conn, name, score, streak, choice, answerMs}
+    this.departed = new Map();  // players whose connection dropped, kept so they can rejoin with their score
     this.qIndex = -1;
     this.phase = 'lobby';
     this.peer = null;
@@ -37,7 +39,7 @@ class HostGame {
   openRoom() {
     this.pin = String(Math.floor(100000 + Math.random() * 900000));
     showSub('view-host', 'host-connecting');
-    const peer = new Peer(PEER_PREFIX + this.pin, { debug: 1 });
+    const peer = createHostPeer(this.pin);
     this.peer = peer;
     peer.on('open', () => this.renderLobby());
     peer.on('connection', conn => this.onConnection(conn));
@@ -65,6 +67,9 @@ class HostGame {
   onConnection(conn) {
     conn.on('data', d => this.onMessage(conn, d));
     conn.on('close', () => {
+      const p = this.players.get(conn.connectionId);
+      if (p && p.conn !== conn) return;          // an older connection of a player who already came back
+      if (p) this.departed.set(conn.connectionId, p);
       if (this.players.delete(conn.connectionId)) {
         if (this.phase === 'lobby') this.renderPlayerChips();
         if (this.phase === 'question') this.checkAllAnswered();
@@ -79,6 +84,17 @@ class HostGame {
   }
 
   handleJoin(conn, d) {
+    /* a player coming back after a dropped connection (phone screen locked, network blip):
+       keep their name and score, and bring them back to where the game is */
+    const back = this.players.get(conn.connectionId) || this.departed.get(conn.connectionId);
+    if (back) {
+      this.departed.delete(conn.connectionId);
+      back.conn = conn;
+      this.players.set(conn.connectionId, back);
+      this.resync(back);
+      if (this.phase === 'lobby') this.renderPlayerChips();
+      return;
+    }
     let name = String(d.name || '').trim().slice(0, 20);
     if (!name) { conn.send({ t: 'kick', reason: 'Please pick a nickname.' }); return; }
     const taken = new Set([...this.players.values()].map(p => p.name.toLowerCase()));
@@ -89,6 +105,18 @@ class HostGame {
     });
     conn.send({ t: 'welcome', name: final, inGame: this.phase !== 'lobby' });
     if (this.phase === 'lobby') this.renderPlayerChips();
+  }
+
+  resync(p) {
+    p.conn.send({ t: 'welcome', name: p.name, inGame: this.phase !== 'lobby' });
+    if (this.phase === 'question' && p.choice === null && p.joinedAtQ !== this.qIndex) {
+      const q = this.question();
+      const left = Math.ceil((this.qStartedAt + q.time * 1000 - Date.now()) / 1000);
+      if (left > 1) p.conn.send({
+        t: 'q', i: this.qIndex, n: this.quiz.questions.length,
+        text: q.text, answers: q.answers.map(a => a.text), secs: left,
+      });
+    }
   }
 
   handleAnswer(conn, d) {
@@ -140,6 +168,7 @@ class HostGame {
         p.conn.send({ t: 'kick', reason: 'The host removed you from the game.' });
         setTimeout(() => p.conn.close(), 200);
         this.players.delete(chip.dataset.id);
+        setTimeout(() => this.departed.delete(chip.dataset.id), 300);
         this.renderPlayerChips();
       }
     };
@@ -296,6 +325,7 @@ class HostGame {
     showSub('view-host', 'host-podium');
     $('#hp-again').onclick = () => {
       for (const p of this.players.values()) { p.score = 0; p.streak = 0; }
+      this.departed.clear();
       this.qIndex = -1;
       this.renderLobby();
     };

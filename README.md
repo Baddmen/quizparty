@@ -21,6 +21,17 @@ Your quizzes are stored in your browser's localStorage and can be exported/impor
 - 📦 Export / import quizzes as JSON — share them however you like
 - 🆓 100% free and static: fork it, host it on any static file host (GitHub Pages works out of the box)
 
+## Cloudflare relay mode (recommended)
+
+Pure peer-to-peer WebRTC often fails on **mobile data and phone hotspots** (carrier NAT): players press *Join* and nothing happens. When the site is deployed as a Cloudflare Worker (this repo includes `wrangler.jsonc` and `worker/index.js`), every device instead opens a WebSocket to Cloudflare and a Durable Object per game PIN relays the messages. The game logic still runs in the host's browser.
+
+- Works on any mix of networks: home Wi-Fi, 4G/5G, hotspots, different countries
+- Players whose phone locks or whose network blips are reconnected automatically and keep their score
+- If the host's connection drops, players wait for up to 3 minutes for it to come back
+- Runs on Cloudflare's free plan
+
+Deploy: `npx wrangler deploy` (or connect the repo in the Cloudflare dashboard → Workers → your worker → Settings → Builds). The client detects the relay automatically (`/api/relay`); on a plain static host it falls back to PeerJS.
+
 ## Run it yourself
 
 It's a plain static site — no build step, no dependencies to install:
