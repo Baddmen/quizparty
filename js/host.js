@@ -207,7 +207,7 @@ class HostGame {
     $('#hq-text').textContent = q.text;
     $('#hq-answered').textContent = '0';
     $('#hq-grid').innerHTML = q.answers.map((a, k) => `
-      <div class="answer-tile c${k}"><span class="shape">${SHAPES[k]}</span>${esc(a.text)}</div>`).join('');
+      <div class="answer-tile c${k}" dir="auto"><span class="shape">${SHAPES[k]}</span>${esc(a.text)}</div>`).join('');
     $('#hq-skip').onclick = () => this.endQuestion();
 
     const timerEl = $('#hq-timer');
@@ -274,14 +274,14 @@ class HostGame {
         <span class="bar-shape">${SHAPES[k]}${correctSet.has(k) ? ' ✓' : ''}</span>
       </div>`).join('');
     $('#hr-grid').innerHTML = q.answers.map((a, k) => `
-      <div class="answer-tile c${k} ${correctSet.has(k) ? '' : 'faded'}">
+      <div class="answer-tile c${k} ${correctSet.has(k) ? '' : 'faded'}" dir="auto">
         <span class="shape">${SHAPES[k]}</span>${esc(a.text)}
         ${correctSet.has(k) ? '<span class="mark">✓</span>' : ''}
       </div>`).join('');
     showSub('view-host', 'host-reveal');
 
     const last = this.qIndex === this.quiz.questions.length - 1;
-    $('#hr-next').textContent = last ? 'Podium 🏆' : 'Scoreboard';
+    $('#hr-next').textContent = last ? 'Podium 🏆' : 'تابلوی امتیازها';
     $('#hr-next').onclick = () => last ? this.showPodium() : this.showScoreboard();
   }
 

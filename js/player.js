@@ -73,7 +73,7 @@ function playerOnMessage(d) {
       $('#pq-text').textContent = d.text;
       $('#pq-grid').innerHTML = d.answers.map((a, k) => `
         <button class="answer-tile c${k}" data-c="${k}">
-          <span class="shape">${SHAPES[k]}</span><span class="atext">${esc(a)}</span>
+          <span class="shape">${SHAPES[k]}</span><span class="atext" dir="auto">${esc(a)}</span>
         </button>`).join('');
       const endAt = Date.now() + d.secs * 1000;
       clearInterval(player.ticker);
