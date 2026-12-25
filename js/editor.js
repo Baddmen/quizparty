@@ -21,23 +21,23 @@ function edSave() {
 function edRenderTabs() {
   $('#ed-qlist').innerHTML = edQuiz.questions.map((q, i) => `
     <button class="q-tab ${i === edIndex ? 'sel' : ''}" data-i="${i}">
-      <small>${faNum(i + 1)}</small>${esc(q.text.trim() || 'سؤال بی‌عنوان')}
+      <small>${faNum(i + 1)}</small>${esc(q.text.trim() || 'Вопрос без названия')}
     </button>`).join('');
 }
 
 function edRenderQuestion() {
   const q = edQuiz.questions[edIndex];
   if (!q) return;
-  $('#ed-qlabel').textContent = `سؤال ${faNum(edIndex + 1)} از ${faNum(edQuiz.questions.length)}`;
+  $('#ed-qlabel').textContent = `Вопрос ${faNum(edIndex + 1)} из ${faNum(edQuiz.questions.length)}`;
   $('#ed-qtext').value = q.text;
   $('#ed-qtime').value = String(q.time);
   $('#ed-qpoints').value = q.points;
   $('#ed-answers').innerHTML = q.answers.map((a, i) => `
     <div class="ans-row" data-i="${i}">
       <div class="ans-swatch c${i}">${SHAPES[i]}</div>
-      <input type="text" maxlength="100" placeholder="گزینهٔ ${faNum(i + 1)}${i >= 2 ? ' (اختیاری)' : ''}" dir="auto" value="${esc(a.text)}">
-      <input type="checkbox" title="گزینهٔ درست" ${a.correct ? 'checked' : ''}>
-      ${q.answers.length > 2 ? '<button class="btn sm" data-act="rm" title="حذف">✕</button>' : ''}
+      <input type="text" maxlength="100" placeholder="Вариант ${faNum(i + 1)}${i >= 2 ? ' (необязательно)' : ''}" dir="auto" value="${esc(a.text)}">
+      <input type="checkbox" title="Правильный вариант" ${a.correct ? 'checked' : ''}>
+      ${q.answers.length > 2 ? '<button class="btn sm" data-act="rm" title="Удалить">✕</button>' : ''}
     </div>`).join('');
   $('#ed-adda').style.display = q.answers.length < 4 ? '' : 'none';
 }
