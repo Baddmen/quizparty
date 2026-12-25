@@ -25,19 +25,19 @@ function renderLibrary() {
   const list = $('#lib-list');
   const quizzes = getQuizzes();
   if (!quizzes.length) {
-    list.innerHTML = '<p class="empty-note">هنوز کوییزی ندارید. یکی بسازید یا فایل وارد کنید!</p>';
+    list.innerHTML = '<p class="empty-note">У вас пока нет квизов. Создайте новый или импортируйте файл!</p>';
     return;
   }
   list.innerHTML = quizzes.map(q => `
     <div class="quiz-item" data-id="${q.id}">
       <div class="qi-info">
-        <b>${esc(q.title.trim() || 'کوییز بی‌عنوان')}</b>
-        <small>${faNum(q.questions.length)} سؤال</small>
+        <b>${esc(q.title.trim() || 'Квиз без названия')}</b>
+        <small>${faNum(q.questions.length)} вопросов</small>
       </div>
-      <button class="btn primary" data-act="host">اجرا ◀</button>
-      <button class="btn" data-act="edit">ویرایش</button>
-      <button class="btn" data-act="export">خروجی</button>
-      <button class="btn danger" data-act="del">حذف</button>
+      <button class="btn primary" data-act="host">Запустить ◀</button>
+      <button class="btn" data-act="edit">Редактировать</button>
+      <button class="btn" data-act="export">Экспорт</button>
+      <button class="btn danger" data-act="del">Удалить</button>
     </div>`).join('');
 }
 
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
       upsertQuiz(quiz);
       renderLibrary();
     } catch (err) {
-      alert('وارد کردن فایل ممکن نشد: ' + err.message);
+      alert('Не удалось импортировать файл: ' + err.message);
     }
   });
   $('#lib-list').addEventListener('click', e => {
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (act === 'export') exportQuiz(getQuiz(id));
     else if (act === 'del') {
       const quiz = getQuiz(id);
-      if (confirm(`«${quiz.title.trim() || 'کوییز بی‌عنوان'}» حذف شود؟`)) {
+      if (confirm(`Удалить «${quiz.title.trim() || 'Квиз без названия'}»?`)) {
         deleteQuiz(id);
         renderLibrary();
       }
