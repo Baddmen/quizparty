@@ -83,6 +83,43 @@
           </div>
         </div>
         <textarea id="ed-qtext" rows="2" placeholder="Напишите вопрос…" maxlength="200"></textarea>
+        <!-- Загрузка изображения к вопросу -->
+        <div class="q-image-editor">
+
+          <label for="ed-qimage">
+            📷 Картинка для вопроса
+          </label>
+
+          <input
+            id="ed-qimage"
+            type="file"
+            accept="image/*"
+          >
+
+          <div class="q-image-preview-wrap">
+
+            <img
+              id="ed-qimage-preview"
+              alt="Предпросмотр"
+              hidden
+            >
+
+            <button
+              id="ed-qimage-remove"
+              class="btn sm"
+              type="button"
+              hidden
+            >
+              Удалить картинку
+            </button>
+
+          </div>
+
+          <small class="muted">
+            Картинка показывается только на большом экране ведущего.
+          </small>
+
+        </div>
         <div class="q-opts">
           <label>Время
             <select id="ed-qtime">
@@ -144,6 +181,12 @@
     <div class="q-top">
       <span class="q-progress" id="hq-progress"></span>
       <h2 id="hq-text" dir="auto"></h2>
+      <img
+        id="hq-image"
+        class="host-question-image"
+        alt=""
+        hidden
+      >
     </div>
     <div class="q-mid">
       <div class="timer-circle" id="hq-timer"></div>
@@ -154,7 +197,18 @@
   </div>
 
   <div id="host-reveal" class="hsub">
-    <div class="q-top"><h2 id="hr-text" dir="auto"></h2></div>
+    <div class="q-top">
+
+      <h2 id="hr-text" dir="auto"></h2>
+
+      <img
+        id="hr-image"
+        class="host-question-image"
+        alt=""
+        hidden
+      >
+
+    </div>
     <div class="histo" id="hr-histo"></div>
     <div class="answer-grid" id="hr-grid"></div>
     <div class="next-bar"><button id="hr-next" class="btn primary big">Далее</button></div>
