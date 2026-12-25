@@ -25,21 +25,21 @@ function showSub(root, id) {
   window.scrollTo(0, 0);
 }
 
-/* Persian digits for display: faNum(120) -> "۱۲۰" */
+/* Оставляем арабские цифры для отображения, чтобы не ломать существующий код */
 function faNum(n) {
   return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
 }
 
-/* Persian/Arabic digits typed on a phone keyboard -> ASCII digits */
+/* Перевод персидских/арабских цифр с клавиатуры телефона в обычные */
 function asciiDigits(s) {
   return String(s)
     .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
     .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 }
 
-/* "اول", "دوم", "سوم", otherwise "۴ام" */
+/* Русские порядковые числительные: 1 -> "1-й", 2 -> "2-й" и т.д. */
 function faRank(n) {
-  return ['اول', 'دوم', 'سوم'][n - 1] || faNum(n) + 'ام';
+  return `${n}-й`;
 }
 
 function joinUrl(pin) {
