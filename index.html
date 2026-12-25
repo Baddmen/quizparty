@@ -1,54 +1,54 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="ru" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>کوییز یلدا — مسابقهٔ زندهٔ شب چله</title>
-<meta name="description" content="مسابقهٔ زندهٔ شب یلدا: مجری روی صفحهٔ بزرگ، بازیکن‌ها با گوشی.">
+<title>Квиз — Живая игра</title>
+<meta name="description" content="Живая викторина: ведущий на большом экране, игроки со своих телефонов.">
 <link rel="icon" href="img/pomegranate.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <div id="net-banner" hidden></div>
 
-<!-- ============ HOME ============ -->
+<!-- ============ ГЛАВНАЯ ============ -->
 <section id="view-home" class="view dark-bg">
   <div class="home-wrap">
     <img class="logo-art" src="img/pomegranate.svg" alt="">
-    <h1 class="logo">کوییز <span>یلدا</span></h1>
-    <p class="tagline">مسابقهٔ زندهٔ شب چله؛ همه با گوشی خودشان بازی می‌کنند</p>
+    <h1 class="logo">КВИЗ <span>ИГРА</span></h1>
+    <p class="tagline">Живая викторина; все играют со своих телефонов</p>
     <div class="home-cards">
       <div class="card">
-        <h2>ورود به بازی</h2>
-        <input id="home-pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="کد بازی" autocomplete="off" dir="ltr">
-        <button id="home-join" class="btn dark big">ورود</button>
+        <h2>Вход в игру</h2>
+        <input id="home-pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Код игры" autocomplete="off" dir="ltr">
+        <button id="home-join" class="btn dark big">Войти</button>
       </div>
       <div class="card">
-        <h2>اجرای مسابقه</h2>
-        <p class="muted">کوییز بسازید و این صفحه را جایی بگذارید که همه ببینند.</p>
-        <button id="home-host" class="btn primary big">کوییزهای من</button>
+        <h2>Провести игру</h2>
+        <p class="muted">Создайте квиз и откройте эту страницу там, где все её увидят.</p>
+        <button id="home-host" class="btn primary big">Мои квизы</button>
       </div>
     </div>
     <footer class="home-foot">
       <a href="https://github.com/amirmojiry/quizparty" target="_blank" rel="noopener">GitHub</a> ·
-      متن‌باز و رایگان · کوییزهای شما فقط در مرورگر خودتان ذخیره می‌شوند
+      Открытый исходный код и бесплатно · Ваши квизы хранятся только в вашем браузере
     </footer>
   </div>
 </section>
 
-<!-- ============ LIBRARY ============ -->
+<!-- ============ БИБЛИОТЕКА ============ -->
 <section id="view-library" class="view">
   <div class="page">
     <header class="page-head">
-      <button class="btn ghost" onclick="location.hash=''">→ خانه</button>
-      <h1>کوییزهای من</h1>
+      <button class="btn ghost" onclick="location.hash=''">→ Главная</button>
+      <h1>Мои квизы</h1>
       <div class="head-actions">
-        <button id="lib-import" class="btn">وارد کردن فایل</button>
-        <button id="lib-new" class="btn primary">+ کوییز تازه</button>
+        <button id="lib-import" class="btn">Импорт файла</button>
+        <button id="lib-new" class="btn primary">+ Новый квиз</button>
       </div>
     </header>
     <div id="lib-list" class="quiz-list"></div>
@@ -56,87 +56,87 @@
   </div>
 </section>
 
-<!-- ============ EDITOR ============ -->
+<!-- ============ РЕДАКТОР ============ -->
 <section id="view-editor" class="view">
   <div class="page wide">
     <header class="page-head">
-      <button class="btn ghost" onclick="location.hash='library'">→ کوییزها</button>
-      <input id="ed-title" class="title-input" placeholder="عنوان کوییز" maxlength="80">
+      <button class="btn ghost" onclick="location.hash='library'">→ Квизы</button>
+      <input id="ed-title" class="title-input" placeholder="Название квиза" maxlength="80">
       <div class="head-actions">
-        <button id="ed-export" class="btn">خروجی فایل</button>
-        <button id="ed-host" class="btn primary">اجرا ◀</button>
+        <button id="ed-export" class="btn">Экспорт файла</button>
+        <button id="ed-host" class="btn primary">Запустить ◀</button>
       </div>
     </header>
     <div class="editor-grid">
       <aside class="q-side">
         <div id="ed-qlist"></div>
-        <button id="ed-addq" class="btn dark full">+ سؤال تازه</button>
+        <button id="ed-addq" class="btn dark full">+ Новый вопрос</button>
       </aside>
       <div class="q-main card" id="ed-qmain">
         <div class="q-main-head">
           <span id="ed-qlabel" class="muted"></span>
           <div>
-            <button id="ed-qup" class="btn sm" title="بالا">↑</button>
-            <button id="ed-qdown" class="btn sm" title="پایین">↓</button>
-            <button id="ed-qdup" class="btn sm" title="تکثیر">⧉</button>
-            <button id="ed-qdel" class="btn sm danger" title="حذف">🗑</button>
+            <button id="ed-qup" class="btn sm" title="Вверх">↑</button>
+            <button id="ed-qdown" class="btn sm" title="Вниз">↓</button>
+            <button id="ed-qdup" class="btn sm" title="Дублировать">⧉</button>
+            <button id="ed-qdel" class="btn sm danger" title="Удалить">🗑</button>
           </div>
         </div>
-        <textarea id="ed-qtext" rows="2" placeholder="سؤال را بنویسید…" maxlength="200"></textarea>
+        <textarea id="ed-qtext" rows="2" placeholder="Напишите вопрос…" maxlength="200"></textarea>
         <div class="q-opts">
-          <label>زمان
+          <label>Время
             <select id="ed-qtime">
-              <option value="5">۵ ثانیه</option><option value="10">۱۰ ثانیه</option>
-              <option value="20" selected>۲۰ ثانیه</option><option value="30">۳۰ ثانیه</option>
-              <option value="60">۶۰ ثانیه</option><option value="90">۹۰ ثانیه</option>
+              <option value="5">5 секунд</option><option value="10">10 секунд</option>
+              <option value="20" selected>20 секунд</option><option value="30">30 секунд</option>
+              <option value="60">60 секунд</option><option value="90">90 секунд</option>
             </select>
           </label>
-          <label>امتیاز
+          <label>Баллы
             <select id="ed-qpoints">
-              <option value="standard" selected>عادی</option>
-              <option value="double">دو برابر</option>
-              <option value="none">بدون امتیاز</option>
+              <option value="standard" selected>Обычные</option>
+              <option value="double">Двойные</option>
+              <option value="none">Без баллов</option>
             </select>
           </label>
         </div>
         <div id="ed-answers"></div>
-        <button id="ed-adda" class="btn full">+ گزینهٔ تازه</button>
-        <p class="muted hint">کنار هر گزینهٔ درست تیک بزنید (دست‌کم یکی).</p>
+        <button id="ed-adda" class="btn full">+ Новый вариант</button>
+        <p class="muted hint">Отметьте галочкой правильный вариант (минимум один).</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ HOST ============ -->
+<!-- ============ ВЕДУЩИЙ ============ -->
 <section id="view-host" class="view dark-bg">
 
   <div id="host-connecting" class="hsub">
-    <div class="center-box"><div class="spinner"></div><p class="on-dark">در حال آماده کردن بازی…</p></div>
+    <div class="center-box"><div class="spinner"></div><p class="on-dark">Подготовка игры…</p></div>
   </div>
 
   <div id="host-error" class="hsub">
-    <div class="center-box card"><h2>😵 مشکل در اتصال</h2><p id="host-error-msg"></p>
-      <button class="btn primary" onclick="location.reload()">دوباره امتحان کنید</button></div>
+    <div class="center-box card"><h2>😵 Ошибка подключения</h2><p id="host-error-msg"></p>
+      <button class="btn primary" onclick="location.reload()">Попробовать снова</button></div>
   </div>
 
   <div id="host-lobby" class="hsub">
     <div class="pinbar card">
       <div class="pin-side">
-        <div class="pin-join">به این آدرس بروید:<br><b id="h-url" dir="ltr"></b></div>
-        <div class="pin-label">کد بازی</div>
+        <div class="pin-join">Перейдите по адресу:<br><b id="h-url" dir="ltr"></b></div>
+        <div class="pin-label">Код игры</div>
         <div class="pin-big" id="h-pin" dir="ltr"></div>
       </div>
       <div class="qr-side">
         <div id="h-qr" class="qr"></div>
-        <div class="pin-label">یا این کد را با دوربین گوشی اسکن کنید</div>
+        <div class="pin-label">Или отсканируйте код камерой телефона</div>
       </div>
     </div>
     <h2 id="h-quiz-title" class="on-dark"></h2>
     <div id="h-players" class="fruit-field"></div>
-    <p class="on-dark muted" id="h-hint">منتظر بازیکن‌ها… (برای حذف کسی، روی اسمش کلیک کنید)</p>
+    <p class="on-dark muted" id="h-hint">Ждём игроков… (чтобы удалить кого-то, нажмите на имя)</p>
     <div class="lobby-foot">
       <span id="h-count" class="count-pill">0</span>
-      <button id="h-start" class="btn primary big" disabled>شروع</button>
+      <button id="h-start" class="btn primary big" disabled>Начать</button>
     </div>
   </div>
 
@@ -147,8 +147,8 @@
     </div>
     <div class="q-mid">
       <div class="timer-circle" id="hq-timer"></div>
-      <div class="answered-pill"><span id="hq-answered">0</span><small>پاسخ</small></div>
-      <button id="hq-skip" class="btn ghost-dark">رد کردن ⏭</button>
+      <div class="answered-pill"><span id="hq-answered">0</span><small>ответов</small></div>
+      <button id="hq-skip" class="btn ghost-dark">Пропустить ⏭</button>
     </div>
     <div class="answer-grid" id="hq-grid"></div>
   </div>
@@ -157,36 +157,36 @@
     <div class="q-top"><h2 id="hr-text" dir="auto"></h2></div>
     <div class="histo" id="hr-histo"></div>
     <div class="answer-grid" id="hr-grid"></div>
-    <div class="next-bar"><button id="hr-next" class="btn primary big">بعدی</button></div>
+    <div class="next-bar"><button id="hr-next" class="btn primary big">Далее</button></div>
   </div>
 
   <div id="host-board" class="hsub">
-    <h1 class="board-title">تابلوی امتیازها</h1>
+    <h1 class="board-title">Таблица результатов</h1>
     <div class="board" id="hb-rows"></div>
-    <div class="next-bar"><button id="hb-next" class="btn primary big">سؤال بعدی</button></div>
+    <div class="next-bar"><button id="hb-next" class="btn primary big">Следующий вопрос</button></div>
   </div>
 
   <div id="host-podium" class="hsub">
-    <h1 class="board-title">🏆 سکوی برندگان</h1>
+    <h1 class="board-title">🏆 Пьедестал победителей</h1>
     <div class="podium" id="hp-podium"></div>
     <div class="board small" id="hp-rest"></div>
     <div class="next-bar">
-      <button class="btn" onclick="location.hash='library'">پایان</button>
-      <button id="hp-again" class="btn primary">دوباره بازی کنیم</button>
+      <button class="btn" onclick="location.hash='library'">Завершить</button>
+      <button id="hp-again" class="btn primary">Играть снова</button>
     </div>
   </div>
 </section>
 
-<!-- ============ PLAYER ============ -->
+<!-- ============ ИГРОК ============ -->
 <section id="view-play" class="view dark-bg">
 
   <div id="play-join" class="psub">
     <div class="center-box">
-      <h1 class="logo sm">کوییز <span>یلدا</span></h1>
+      <h1 class="logo sm">КВИЗ <span>ИГРА</span></h1>
       <div class="card join-card">
-        <input id="p-pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="کد بازی" autocomplete="off" dir="ltr">
-        <input id="p-name" type="text" maxlength="20" placeholder="اسم شما" autocomplete="off" dir="auto">
-        <button id="p-join" class="btn dark big full">بزن بریم!</button>
+        <input id="p-pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Код игры" autocomplete="off" dir="ltr">
+        <input id="p-name" type="text" maxlength="20" placeholder="Ваше имя" autocomplete="off" dir="auto">
+        <button id="p-join" class="btn dark big full">Поехали!</button>
         <p id="p-join-err" class="err"></p>
       </div>
     </div>
@@ -194,8 +194,8 @@
 
   <div id="play-wait" class="psub">
     <div class="center-box">
-      <h2 class="on-dark"><span id="pw-name"></span>، وارد بازی شدی! 🎉</h2>
-      <p class="on-dark muted">اسمت را روی صفحهٔ بزرگ می‌بینی؟ منتظر شروع بازی باش…</p>
+      <h2 class="on-dark"><span id="pw-name"></span>, вы в игре! 🎉</h2>
+      <p class="on-dark muted">Видите своё имя на большом экране? Ждите начала игры…</p>
       <div class="spinner"></div>
     </div>
   </div>
@@ -211,8 +211,8 @@
 
   <div id="play-answered" class="psub">
     <div class="center-box">
-      <h2 class="on-dark">پاسخت ثبت شد! 🔒</h2>
-      <p class="on-dark muted">درست بود یا نه…؟</p>
+      <h2 class="on-dark">Ответ принят! 🔒</h2>
+      <p class="on-dark muted">Правильно или нет…?</p>
       <div class="spinner"></div>
     </div>
   </div>
@@ -233,15 +233,15 @@
       <h1 class="on-dark" id="pe-medal"></h1>
       <h2 class="on-dark" id="pe-rank"></h2>
       <p class="on-dark muted" id="pe-score"></p>
-      <button class="btn big" onclick="location.hash=''">خانه</button>
+      <button class="btn big" onclick="location.hash=''">Главная</button>
     </div>
   </div>
 
   <div id="play-dropped" class="psub">
     <div class="center-box card">
-      <h2>اتصال قطع شد</h2>
-      <p id="pd-msg" class="muted">مجری بازی را تمام کرد یا اتصال قطع شد.</p>
-      <button class="btn primary" onclick="location.hash=''">خانه</button>
+      <h2>Соединение прервано</h2>
+      <p id="pd-msg" class="muted">Ведущий завершил игру или соединение пропало.</p>
+      <button class="btn primary" onclick="location.hash=''">Главная</button>
     </div>
   </div>
 </section>
