@@ -11,7 +11,7 @@ function startHost(quizId) {
   if (!stored) { location.hash = 'library'; return; }
   const problems = validateQuiz(stored);
   if (problems.length) {
-    alert('پیش از اجرا این موارد را درست کنید:\n\n' + problems.join('\n'));
+    alert('Перед запуском исправьте следующие ошибки:\n\n' + problems.join('\n'));
     location.hash = 'editor/' + stored.id;
     return;
   }
@@ -51,7 +51,7 @@ class HostGame {
       } else if (err.type === 'peer-unavailable') {
         /* a player vanished mid-handshake; harmless */
       } else {
-        this.fatal(`اتصال به سرور بازی برقرار نشد (${err.type}). اینترنت را بررسی کنید و دوباره امتحان کنید.`);
+        this.fatal(`Не удалось подключиться к серверу игры (${err.type}). Проверьте интернет и попробуйте снова.`);
       }
     });
     peer.on('disconnected', () => {
@@ -96,7 +96,7 @@ class HostGame {
       return;
     }
     let name = String(d.name || '').trim().slice(0, 20);
-    if (!name) { conn.send({ t: 'kick', reason: 'لطفاً یک اسم انتخاب کن.' }); return; }
+    if (!name) { conn.send({ t: 'kick', reason: 'Пожалуйста, выберите имя.' }); return; }
     const taken = new Set([...this.players.values()].map(p => p.name.toLowerCase()));
     let final = name, n = 2;
     while (taken.has(final.toLowerCase())) final = `${name.slice(0, 17)} ${n++}`;
@@ -166,8 +166,8 @@ class HostGame {
       const chip = e.target.closest('[data-id]');
       if (!chip) return;
       const p = this.players.get(chip.dataset.id);
-      if (p && confirm(`${p.name} از بازی حذف شود؟`)) {
-        p.conn.send({ t: 'kick', reason: 'مجری تو را از بازی حذف کرد.' });
+      if (p && confirm(`Удалить ${p.name} из игры?`)) {
+        p.conn.send({ t: 'kick', reason: 'Ведущий удалил тебя из игры.' });
         setTimeout(() => p.conn.close(), 200);
         this.players.delete(chip.dataset.id);
         setTimeout(() => this.departed.delete(chip.dataset.id), 300);
@@ -204,7 +204,7 @@ class HostGame {
     });
 
     showSub('view-host', 'host-question');
-    $('#hq-progress').textContent = `سؤال ${faNum(i + 1)} از ${faNum(this.quiz.questions.length)}`;
+    $('#hq-progress').textContent = `Вопрос ${faNum(i + 1)} из ${faNum(this.quiz.questions.length)}`;
     $('#hq-text').textContent = q.text;
     $('#hq-answered').textContent = faNum(0);
     $('#hq-grid').innerHTML = q.answers.map((a, k) => `
@@ -282,7 +282,7 @@ class HostGame {
     showSub('view-host', 'host-reveal');
 
     const last = this.qIndex === this.quiz.questions.length - 1;
-    $('#hr-next').textContent = last ? 'سکوی برندگان 🏆' : 'تابلوی امتیازها';
+    $('#hr-next').textContent = last ? 'Пьедестал победителей 🏆' : 'Таблица результатов';
     $('#hr-next').onclick = () => last ? this.showPodium() : this.showScoreboard();
   }
 
