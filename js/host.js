@@ -24,8 +24,8 @@ function startHost(quizId) {
 class HostGame {
   constructor(quiz) {
     this.quiz = quiz;
-    this.players = new Map();   // conn.connectionId -> {conn, name, score, streak, choice, answerMs}
-    this.departed = new Map();  // players whose connection dropped, kept so they can rejoin with their score
+    this.players = new Map();
+    this.departed = new Map();
     this.qIndex = -1;
     this.phase = 'lobby';
     this.peer = null;
@@ -33,8 +33,6 @@ class HostGame {
     this.idTries = 0;
     this.destroyed = false;
   }
-
-  /* ---------- room / connections ---------- */
 
   openRoom() {
     this.pin = String(Math.floor(100000 + Math.random() * 900000));
@@ -47,15 +45,15 @@ class HostGame {
       if (this.destroyed) return;
       if (err.type === 'unavailable-id' && this.idTries++ < 4) {
         peer.destroy();
-        this.openRoom();               // PIN collision — roll a new one
+        this.openRoom();
       } else if (err.type === 'peer-unavailable') {
-        /* a player vanished mid-handshake; harmless */
+        // harmless
       } else {
         this.fatal(`Не удалось подключиться к серверу игры (${err.type}). Проверьте интернет и попробуйте снова.`);
       }
     });
     peer.on('disconnected', () => {
-      if (!this.destroyed) peer.reconnect();  // keep the room joinable
+      if (!this.destroyed) peer.reconnect();
     });
   }
 
@@ -68,7 +66,7 @@ class HostGame {
     conn.on('data', d => this.onMessage(conn, d));
     conn.on('close', () => {
       const p = this.players.get(conn.connectionId);
-      if (p && p.conn !== conn) return;          // an older connection of a player who already came back
+      if (p && p.conn !== conn) return;
       if (p) this.departed.set(conn.connectionId, p);
       if (this.players.delete(conn.connectionId)) {
         if (this.phase === 'lobby') this.renderPlayerChips();
@@ -84,8 +82,6 @@ class HostGame {
   }
 
   handleJoin(conn, d) {
-    /* a player coming back after a dropped connection (phone screen locked, network blip):
-       keep their name and score, and bring them back to where the game is */
     const back = this.players.get(conn.connectionId) || this.departed.get(conn.connectionId);
     if (back) {
       this.departed.delete(conn.connectionId);
@@ -122,7 +118,7 @@ class HostGame {
   handleAnswer(conn, d) {
     const p = this.players.get(conn.connectionId);
     if (!p || this.phase !== 'question' || d.i !== this.qIndex) return;
-    if (p.choice !== null || p.joinedAtQ === this.qIndex) return;  // already answered / joined mid-question
+    if (p.choice !== null || p.joinedAtQ === this.qIndex) return;
     const choice = Number(d.c);
     if (!Number.isInteger(choice) || choice < 0 || choice >= this.question().answers.length) return;
     p.choice = choice;
@@ -144,8 +140,6 @@ class HostGame {
     const eligible = [...this.players.values()].filter(p => p.joinedAtQ !== this.qIndex);
     if (eligible.length && eligible.every(p => p.choice !== null)) this.endQuestion();
   }
-
-  /* ---------- lobby ---------- */
 
   renderLobby() {
     this.phase = 'lobby';
@@ -182,8 +176,6 @@ class HostGame {
     $('#h-start').disabled = this.players.size === 0;
   }
 
-  /* ---------- question flow ---------- */
-
   startQuestion(i) {
     if (this.field) this.field.stop();
     this.qIndex = i;
@@ -192,9 +184,8 @@ class HostGame {
     for (const p of this.players.values()) {
       p.choice = null;
       p.answerMs = 0;
-      if (p.joinedAtQ >= i) p.joinedAtQ = i - 1;   // never exclude players from future questions
+      if (p.joinedAtQ >= i) p.joinedAtQ = i - 1;
     }
-    /* players who joined during the lobby are eligible immediately */
     if (i === 0) for (const p of this.players.values()) p.joinedAtQ = -1;
 
     this.qStartedAt = Date.now();
@@ -206,6 +197,17 @@ class HostGame {
     showSub('view-host', 'host-question');
     $('#hq-progress').textContent = `Вопрос ${faNum(i + 1)} из ${faNum(this.quiz.questions.length)}`;
     $('#hq-text').textContent = q.text;
+
+    // Показываем фотографию только на экране ведущего
+    const hostImage = $('#hq-image');
+    if (q.image) {
+      hostImage.src = q.image;
+      hostImage.hidden = false;
+    } else {
+      hostImage.removeAttribute('src');
+      hostImage.hidden = true;
+    }
+
     $('#hq-answered').textContent = faNum(0);
     $('#hq-grid').innerHTML = q.answers.map((a, k) => `
       <div class="answer-tile c${k}" dir="auto"><span class="shape">${SHAPES[k]}</span>${esc(a.text)}</div>`).join('');
@@ -238,9 +240,9 @@ class HostGame {
       let pts = 0;
       if (gotIt) {
         p.streak++;
-        const speed = 1 - Math.min(p.answerMs, timeMs) / timeMs / 2;  // Kahoot-style: 500–1000 base
+        const speed = 1 - Math.min(p.answerMs, timeMs) / timeMs / 2;
         pts = Math.round(1000 * speed) * mult;
-        pts += Math.min(p.streak - 1, 5) * 100 * (mult ? 1 : 0);      // streak bonus
+        pts += Math.min(p.streak - 1, 5) * 100 * (mult ? 1 : 0);
       } else {
         p.streak = 0;
       }
@@ -264,10 +266,20 @@ class HostGame {
       });
     }
 
-    /* host reveal screen: histogram + correct answers */
     const counts = q.answers.map((_, k) => [...this.players.values()].filter(p => p.choice === k).length);
     const max = Math.max(1, ...counts);
     $('#hr-text').textContent = q.text;
+
+    // Фотография на экране правильных ответов
+    const revealImage = $('#hr-image');
+    if (q.image) {
+      revealImage.src = q.image;
+      revealImage.hidden = false;
+    } else {
+      revealImage.removeAttribute('src');
+      revealImage.hidden = true;
+    }
+
     $('#hr-histo').innerHTML = counts.map((c, k) => `
       <div class="bar-wrap">
         <span class="bar-count">${faNum(c)}</span>
