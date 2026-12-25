@@ -28,8 +28,8 @@ function playerJoin() {
   const pin = asciiDigits($('#p-pin').value).replace(/\D/g, '');
   const name = $('#p-name').value.trim();
   const errEl = $('#p-join-err');
-  if (pin.length !== 6) { errEl.textContent = 'کد بازی ۶ رقم است.'; return; }
-  if (!name) { errEl.textContent = 'یک اسم برای خودت بنویس!'; return; }
+  if (pin.length !== 6) { errEl.textContent = 'Код игры состоит из 6 цифр.'; return; }
+  if (!name) { errEl.textContent = 'Напишите своё имя!'; return; }
   errEl.textContent = '';
   $('#p-join').disabled = true;
 
@@ -63,8 +63,8 @@ function playerOnMessage(d) {
       $('#pw-name').textContent = d.name;
       showSub('view-play', 'play-wait');
       $('#play-wait .muted').textContent = d.inGame
-        ? 'بازی در جریان است؛ از سؤال بعدی وارد می‌شوی!'
-        : 'اسمت را روی صفحهٔ بزرگ می‌بینی؟ منتظر شروع بازی باش…';
+        ? 'Игра уже идёт; вы войдёте со следующего вопроса!'
+        : 'Видите своё имя на большом экране? Ждите начала игры…';
       break;
 
     case 'q': {
@@ -93,10 +93,10 @@ function playerOnMessage(d) {
       const box = $('#play-result');
       box.classList.remove('good', 'bad');
       box.classList.add(d.gotIt ? 'good' : 'bad');
-      $('#pr-verdict').textContent = d.gotIt ? 'درست بود! ✔' : (d.answered ? 'اشتباه بود ✘' : 'دیر شد ⌛');
-      $('#pr-points').textContent = faNum(d.points) + '+';
-      $('#pr-streak').textContent = d.streak >= 2 ? `🔥 ${faNum(d.streak)} پاسخ درست پشت سر هم` : '';
-      $('#pr-rank').textContent = `رتبهٔ ${faNum(d.rank)} از ${faNum(d.total)} نفر`;
+      $('#pr-verdict').textContent = d.gotIt ? 'Правильно! ✔' : (d.answered ? 'Неправильно ✘' : 'Время вышло ⌛');
+      $('#pr-points').textContent = '+' + faNum(d.points);
+      $('#pr-streak').textContent = d.streak >= 2 ? `🔥 ${faNum(d.streak)} правильных подряд` : '';
+      $('#pr-rank').textContent = `Место ${faNum(d.rank)} из ${faNum(d.total)}`;
       showSub('view-play', 'play-result');
       break;
     }
@@ -105,15 +105,15 @@ function playerOnMessage(d) {
       player.gameOver = true;
       const medal = d.rank === 1 ? '🥇' : d.rank === 2 ? '🥈' : d.rank === 3 ? '🥉' : '🎉';
       $('#pe-medal').textContent = medal;
-      $('#pe-rank').textContent = `${player.name}، نفر ${faRank(d.rank)} شدی!`;
-      $('#pe-score').textContent = `امتیاز نهایی: ${faNum(d.score)}`;
+      $('#pe-rank').textContent = `${player.name}, ваше место — ${faRank(d.rank)}!`;
+      $('#pe-score').textContent = `Итоговый счёт: ${faNum(d.score)}`;
       showSub('view-play', 'play-end');
       break;
     }
 
     case 'kick':
       player.gameOver = true;
-      $('#pd-msg').textContent = d.reason || 'از بازی حذف شدی.';
+      $('#pd-msg').textContent = d.reason || 'Вас удалили из игры.';
       showSub('view-play', 'play-dropped');
       break;
   }
