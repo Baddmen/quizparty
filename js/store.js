@@ -8,234 +8,114 @@ function sampleQuiz() {
 }
 
 const YALDA_QUIZ = {
-  "title": "کوییز شب یلدا",
+  "title": "Новогодняя викторина",
   "questions": [
     {
-      "text": "اسم دیگر شب یلدا چیست؟",
+      "text": "Как называется самый короткий день в году?",
       "answers": [
-        {
-          "text": "شب سده",
-          "correct": false
-        },
-        {
-          "text": "شب چله",
-          "correct": true
-        },
-        {
-          "text": "چهارشنبه‌سوری",
-          "correct": false
-        },
-        {
-          "text": "جشن مهرگان",
-          "correct": false
-        }
+        { "text": "День летнего солнцестояния", "correct": false },
+        { "text": "День зимнего солнцестояния", "correct": true },
+        { "text": "Весеннее равноденствие", "correct": false },
+        { "text": "Осеннее равноденствие", "correct": false }
       ],
       "time": 20,
       "points": "standard"
     },
     {
-      "text": "در تقویم ایرانی، شب یلدا بین کدام دو ماه است؟",
+      "text": "В каком месяце обычно отмечают Новый год в России?",
       "answers": [
-        {
-          "text": "آذر و دی",
-          "correct": true
-        },
-        {
-          "text": "آبان و آذر",
-          "correct": false
-        },
-        {
-          "text": "دی و بهمن",
-          "correct": false
-        },
-        {
-          "text": "اسفند و فروردین",
-          "correct": false
-        }
+        { "text": "В декабре", "correct": true },
+        { "text": "В ноябре", "correct": false },
+        { "text": "В январе", "correct": false },
+        { "text": "В марте", "correct": false }
       ],
       "time": 20,
       "points": "standard"
     },
     {
-      "text": "ادامه بده: «صد دانه یاقوت، ...»",
+      "text": "Продолжите фразу: «В лесу родилась...»",
       "answers": [
-        {
-          "text": "ردیف به ردیف",
-          "correct": false
-        },
-        {
-          "text": "دسته به دسته",
-          "correct": true
-        },
-        {
-          "text": "دانه به دانه",
-          "correct": false
-        },
-        {
-          "text": "شاخه به شاخه",
-          "correct": false
-        }
+        { "text": "берёзка", "correct": false },
+        { "text": "ёлочка", "correct": true },
+        { "text": "сосенка", "correct": false },
+        { "text": "ива", "correct": false }
       ],
       "time": 20,
       "points": "standard"
     },
     {
-      "text": "وقتی می‌گوییم «زیر بغلش هندوانه گذاشت»، یعنی چه؟",
+      "text": "Кто главный герой новогодних праздников в России?",
       "answers": [
-        {
-          "text": "بیش از حد از او تعریف کرد",
-          "correct": true
-        },
-        {
-          "text": "مسئولیتش را کمتر کرد",
-          "correct": false
-        },
-        {
-          "text": "اشتباهش را پنهان کرد",
-          "correct": false
-        },
-        {
-          "text": "او را به مهمانی دعوت کرد",
-          "correct": false
-        }
+        { "text": "Дед Мороз", "correct": true },
+        { "text": "Санта-Клаус", "correct": false },
+        { "text": "Снеговик", "correct": false },
+        { "text": "Леший", "correct": false }
       ],
       "time": 30,
       "points": "standard"
     },
     {
-      "text": "واژهٔ «یلدا» در ریشهٔ خود چه معنایی دارد؟",
+      "text": "Что принято дарить на Новый год?",
       "answers": [
-        {
-          "text": "تاریکی",
-          "correct": false
-        },
-        {
-          "text": "دورهمی",
-          "correct": false
-        },
-        {
-          "text": "زایش و تولد",
-          "correct": true
-        },
-        {
-          "text": "آغاز زمستان",
-          "correct": false
-        }
+        { "text": "Подарки", "correct": true },
+        { "text": "Камни", "correct": false },
+        { "text": "Листья", "correct": false },
+        { "text": "Песок", "correct": false }
       ],
       "time": 20,
       "points": "standard"
     },
     {
-      "text": "در واسا حوالی یلدا، خورشید چه می‌کند؟",
+      "text": "Сколько дней длятся новогодние каникулы в России?",
       "answers": [
-        {
-          "text": "چند هفته طلوع نمی‌کند",
-          "correct": false
-        },
-        {
-          "text": "دقیقاً ۱۲ ساعت بالای افق می‌ماند",
-          "correct": false
-        },
-        {
-          "text": "تمام شب بالای افق می‌ماند",
-          "correct": false
-        },
-        {
-          "text": "طلوع می‌کند؛ مدت کمی بالای افق می‌ماند",
-          "correct": true
-        }
+        { "text": "1 день", "correct": false },
+        { "text": "3 дня", "correct": false },
+        { "text": "8 дней", "correct": true },
+        { "text": "30 дней", "correct": false }
       ],
       "time": 20,
       "points": "standard"
     },
     {
-      "text": "یلدا در پروندهٔ یونسکو به نام ایران و کدام کشور ثبت شده است؟",
+      "text": "Как называется главная ёлка страны в Москве?",
       "answers": [
-        {
-          "text": "تاجیکستان",
-          "correct": false
-        },
-        {
-          "text": "ارمنستان",
-          "correct": false
-        },
-        {
-          "text": "افغانستان",
-          "correct": true
-        },
-        {
-          "text": "ترکیه",
-          "correct": false
-        }
+        { "text": "Кремлёвская ёлка", "correct": true },
+        { "text": "Красная ёлка", "correct": false },
+        { "text": "Царь-ёлка", "correct": false },
+        { "text": "Соборная ёлка", "correct": false }
       ],
       "time": 20,
       "points": "standard"
     },
     {
-      "text": "چلهٔ کوچک زمستان چند روز طول می‌کشد؟",
+      "text": "Что обычно бьют в полночь на Новый год?",
       "answers": [
-        {
-          "text": "۱۰ روز",
-          "correct": false
-        },
-        {
-          "text": "۳۰ روز",
-          "correct": false
-        },
-        {
-          "text": "۲۰ روز",
-          "correct": true
-        },
-        {
-          "text": "۴۰ روز",
-          "correct": false
-        }
+        { "text": "Куранты", "correct": true },
+        { "text": "Барабаны", "correct": false },
+        { "text": "Колокола", "correct": false },
+        { "text": "Гонг", "correct": false }
       ],
       "time": 30,
       "points": "standard"
     },
     {
-      "text": "کدام جشن فنلاندی در حوالی بلندترین روزهای سال برگزار می‌شود؟",
+      "text": "Какое дерево является символом Нового года?",
       "answers": [
-        {
-          "text": "Vappu",
-          "correct": false
-        },
-        {
-          "text": "Pääsiäinen",
-          "correct": false
-        },
-        {
-          "text": "Joulu",
-          "correct": false
-        },
-        {
-          "text": "Juhannus",
-          "correct": true
-        }
+        { "text": "Дуб", "correct": false },
+        { "text": "Берёза", "correct": false },
+        { "text": "Ёлка", "correct": true },
+        { "text": "Клён", "correct": false }
       ],
       "time": 20,
       "points": "standard"
     },
     {
-      "text": "واژهٔ «یلدا» از کدام زبان وارد فارسی شده است؟",
+      "text": "Кто помогает Деду Морозу?",
       "answers": [
-        {
-          "text": "پهلوی",
-          "correct": false
-        },
-        {
-          "text": "عربی",
-          "correct": false
-        },
-        {
-          "text": "سریانی",
-          "correct": true
-        },
-        {
-          "text": "یونانی",
-          "correct": false
-        }
+        { "text": "Снегурочка", "correct": true },
+        { "text": "Баба-Яга", "correct": false },
+        { "text": "Кощей", "correct": false },
+        { "text": "Кот Леопольд", "correct": false }
       ],
       "time": 30,
       "points": "double"
@@ -291,14 +171,14 @@ function newQuiz() {
 /* Returns a list of human-readable problems; empty list = ready to host. */
 function validateQuiz(quiz) {
   const problems = [];
-  if (!quiz.title.trim()) problems.push('• کوییز عنوان ندارد.');
-  if (!quiz.questions.length) problems.push('• دست‌کم یک سؤال اضافه کنید.');
+  if (!quiz.title.trim()) problems.push('• У квиза нет названия.');
+  if (!quiz.questions.length) problems.push('• Добавьте хотя бы один вопрос.');
   quiz.questions.forEach((q, i) => {
     const n = i + 1;
-    if (!q.text.trim()) problems.push(`• سؤال ${faNum(n)} متن ندارد.`);
+    if (!q.text.trim()) problems.push(`• У вопроса ${faNum(n)} нет текста.`);
     const filled = q.answers.filter(a => a.text.trim());
-    if (filled.length < 2) problems.push(`• سؤال ${faNum(n)} دست‌کم ۲ گزینه لازم دارد.`);
-    if (!q.answers.some(a => a.correct && a.text.trim())) problems.push(`• برای سؤال ${faNum(n)} گزینهٔ درست مشخص نشده است.`);
+    if (filled.length < 2) problems.push(`• Для вопроса ${faNum(n)} нужно минимум 2 варианта ответа.`);
+    if (!q.answers.some(a => a.correct && a.text.trim())) problems.push(`• Для вопроса ${faNum(n)} не указан правильный вариант.`);
   });
   return problems;
 }
@@ -317,7 +197,7 @@ function normalizeQuiz(quiz) {
 function importQuizJson(text) {
   const data = JSON.parse(text);
   if (!data || typeof data.title !== 'string' || !Array.isArray(data.questions)) {
-    throw new Error('این فایل، فایل کوییز نیست');
+    throw new Error('Этот файл не является файлом квиза');
   }
   const quiz = {
     id: uid(),
@@ -332,7 +212,7 @@ function importQuizJson(text) {
       points: ['standard', 'double', 'none'].includes(q.points) ? q.points : 'standard',
     })),
   };
-  if (!quiz.questions.length) throw new Error('این کوییز هیچ سؤالی ندارد');
+  if (!quiz.questions.length) throw new Error('В этом квизе нет ни одного вопроса');
   return quiz;
 }
 
