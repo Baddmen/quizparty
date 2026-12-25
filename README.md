@@ -84,3 +84,4 @@ Issues and PRs are welcome. The whole app is vanilla HTML/CSS/JS — if you can 
 ## License
 
 [MIT](LICENSE) — do whatever you like. QuizParty is not affiliated with Kahoot! in any way; it's an independent open-source homage to the live-quiz format.
+
