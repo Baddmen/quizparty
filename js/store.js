@@ -204,6 +204,11 @@ function importQuizJson(text) {
     title: String(data.title).slice(0, 80),
     questions: data.questions.map(q => ({
       text: String(q.text || '').slice(0, 200),
+        image:
+          typeof q.image === 'string' &&
+          /^data:image\/(jpeg|png|webp);base64,/.test(q.image)
+          ? q.image
+          : '',
       answers: (Array.isArray(q.answers) ? q.answers : []).slice(0, 4).map(a => ({
         text: String(a.text || '').slice(0, 100),
         correct: !!a.correct,
