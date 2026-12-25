@@ -32,6 +32,23 @@ function edRenderQuestion() {
   $('#ed-qtext').value = q.text;
   $('#ed-qtime').value = String(q.time);
   $('#ed-qpoints').value = q.points;
+
+  // Предпросмотр картинки вопроса
+  const preview = $('#ed-qimage-preview');
+  const removeButton = $('#ed-qimage-remove');
+
+  if (q.image) {
+    preview.src = q.image;
+    preview.hidden = false;
+    removeButton.hidden = false;
+  } else {
+    preview.removeAttribute('src');
+    preview.hidden = true;
+    removeButton.hidden = true;
+  }
+
+  $('#ed-qimage').value = '';
+
   $('#ed-answers').innerHTML = q.answers.map((a, i) => `
     <div class="ans-row" data-i="${i}">
       <div class="ans-swatch c${i}">${SHAPES[i]}</div>
@@ -67,6 +84,37 @@ function initEditorEvents() {
     edQuiz.questions[edIndex].text = e.target.value;
     edSave(); edRenderTabs();
   });
+
+  // Загрузка изображения
+  $('#ed-qimage').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('Выберите файл изображения');
+      return;
+    }
+
+    const oldImage = edQuiz.questions[edIndex].image;
+
+    try {
+      const image = await compressQuestionImage(file);
+      edQuiz.questions[edIndex].image = image;
+      edSave();
+      edRenderQuestion();
+    } catch (error) {
+      edQuiz.questions[edIndex].image = oldImage;
+      alert(error.message);
+    }
+  });
+
+  // Удаление изображения
+  $('#ed-qimage-remove').addEventListener('click', () => {
+    delete edQuiz.questions[edIndex].image;
+    edSave();
+    edRenderQuestion();
+  });
+
   $('#ed-qtime').addEventListener('change', e => {
     edQuiz.questions[edIndex].time = +e.target.value;
     edSave();
@@ -126,4 +174,48 @@ function edMoveQuestion(dir) {
   edQuiz.questions.splice(to, 0, q);
   edIndex = to;
   edSave(); edRenderTabs(); edRenderQuestion();
+}
+
+// Сжатие изображения перед сохранением
+function compressQuestionImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onerror = () => {
+      reject(new Error('Не удалось прочитать файл'));
+    };
+
+    reader.onload = () => {
+      const img = new Image();
+
+      img.onerror = () => {
+        reject(new Error('Не удалось открыть изображение'));
+      };
+
+      img.onload = () => {
+        const maxSize = 1200;
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        const result = canvas.toDataURL('image/jpeg', 0.72);
+
+        if (result.length > 900000) {
+          reject(new Error('Изображение слишком большое. Выберите фотографию поменьше.'));
+          return;
+        }
+
+        resolve(result);
+      };
+
+      img.src = reader.result;
+    };
+
+    reader.readAsDataURL(file);
+  });
 }
